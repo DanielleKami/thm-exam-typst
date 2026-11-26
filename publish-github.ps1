@@ -13,6 +13,10 @@
 .PARAMETER Name
     Name des Repositorys auf GitHub. Standard: thm-exam-typst
 
+.PARAMETER RepoUrl
+    Vollstaendige URL eines bereits angelegten, leeren GitHub-Repositorys.
+    Noetig, wenn die GitHub CLI (gh) nicht installiert ist.
+
 .PARAMETER Private
     Repository privat anlegen statt oeffentlich.
 
@@ -22,10 +26,12 @@
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\publish-github.ps1
     powershell -ExecutionPolicy Bypass -File .\publish-github.ps1 -Apply
+    powershell -ExecutionPolicy Bypass -File .\publish-github.ps1 -Apply -RepoUrl https://github.com/ich/thm-exam-typst.git
 #>
 
 param(
     [string]$Name = "thm-exam-typst",
+    [string]$RepoUrl = "",
     [switch]$Private,
     [switch]$Apply
 )
@@ -153,31 +159,54 @@ git branch -M main
 
 # ── 6. GitHub ────────────────────────────────────────────────────────────────
 Step "GitHub"
-$sichtbarkeit = if ($Private) { "--private" } else { "--public" }
 
-if (git remote get-url origin 2>$null) {
-    Write-Host ("  origin existiert bereits: " + (git remote get-url origin))
+# git schreibt Hinweise und "No such remote" nach stderr. Unter
+# $ErrorActionPreference = "Stop" wuerde PowerShell daraus einen Abbruch machen,
+# deshalb ab hier auf Continue und selbst ueber $LASTEXITCODE pruefen.
+$ErrorActionPreference = "Continue"
+
+$remotes = @(git remote)
+$hatOrigin = $remotes -contains "origin"
+
+if (-not $hatOrigin -and $RepoUrl) {
+    Write-Host ("  setze origin auf " + $RepoUrl)
+    git remote add origin $RepoUrl
+    $hatOrigin = $true
+}
+
+if ($hatOrigin) {
+    Write-Host ("  origin: " + (git remote get-url origin))
+    Write-Host "  pushe nach main ..."
     git push -u origin main
+    if ($LASTEXITCODE -ne 0) { Fail "push fehlgeschlagen - siehe Meldung oben." }
 } elseif ($gh) {
-    gh auth status 2>$null | Out-Null
+    gh auth status 2>&1 | Out-Null
     if ($LASTEXITCODE -ne 0) {
         Write-Host "  Noch nicht angemeldet - starte 'gh auth login'" -ForegroundColor Yellow
         gh auth login
+        if ($LASTEXITCODE -ne 0) { Fail "Anmeldung abgebrochen." }
     }
+    $sichtbarkeit = if ($Private) { "--private" } else { "--public" }
     Write-Host ("  lege Repository '{0}' an ({1})" -f $Name, $sichtbarkeit.TrimStart('-'))
     gh repo create $Name $sichtbarkeit --source=. --remote=origin --push
+    if ($LASTEXITCODE -ne 0) { Fail "gh repo create fehlgeschlagen." }
 } else {
     Write-Host ""
-    Write-Host "  gh ist nicht installiert. Zwei Schritte von Hand:" -ForegroundColor Yellow
-    Write-Host ("    1. Auf https://github.com/new ein leeres Repository '{0}' anlegen" -f $Name)
-    Write-Host "       (ohne README, ohne .gitignore, ohne Lizenz)"
-    Write-Host "    2. Dann hier:"
-    Write-Host ("       git remote add origin https://github.com/<DEIN-ACCOUNT>/{0}.git" -f $Name)
-    Write-Host "       git push -u origin main"
+    Write-Host "  Alles ist lokal committet - es fehlt nur noch das Ziel auf GitHub." -ForegroundColor Yellow
+    Write-Host ""
+    Write-Host "  Variante A - ohne Zusatzwerkzeug:" -ForegroundColor Cyan
+    Write-Host ("    1. https://github.com/new oeffnen, Repository '{0}' anlegen," -f $Name)
+    Write-Host "       OHNE README, OHNE .gitignore, OHNE Lizenz (sonst gibt es einen Konflikt)."
+    Write-Host "    2. Dann hier, mit deinem Benutzernamen:"
+    Write-Host ("       .\publish-github.ps1 -Apply -RepoUrl https://github.com/DEIN-NAME/{0}.git" -f $Name)
+    Write-Host ""
+    Write-Host "  Variante B - GitHub CLI installieren, dann macht das Skript alles:" -ForegroundColor Cyan
+    Write-Host "    winget install --id GitHub.cli -e"
+    Write-Host "    (neues PowerShell-Fenster oeffnen)"
+    Write-Host "    .\publish-github.ps1 -Apply"
     exit 0
 }
 
 Step "Fertig"
-$url = git remote get-url origin
-Write-Host ("  " + $url) -ForegroundColor Green
+Write-Host ("  " + (git remote get-url origin)) -ForegroundColor Green
 Write-Host "  Der GitHub-Actions-Build startet automatisch und legt die PDFs als Artefakt ab."

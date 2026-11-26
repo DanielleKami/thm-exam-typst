@@ -66,13 +66,25 @@ build-all:
 build-export:
     cmd /c build-md.cmd
 
-# Nur Studentenversion (DE)
-exam:
-    {{TYPST}} compile --features html --root {{SRC}} {{SRC}}/student.typ {{OUT}}/exam.pdf
+# Schriften holen (Source Sans 3, gepinnt + SHA-256). Einmalig noetig.
+get-fonts:
+    powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/get-fonts.ps1
 
-# Nur Musterloesung (DE)
+# Beispielklausur (im Repository enthalten) -> out/beispiel.pdf
+beispiel:
+    {{TYPST}} compile --features html --root . --font-path ./fonts ./beispiel/klausur.typ {{OUT}}/beispiel.pdf
+
+# Musterloesung der Beispielklausur -> out/beispiel-loesung.pdf
+beispiel-loesung:
+    {{TYPST}} compile --features html --root . --font-path ./fonts ./beispiel/loesung.typ {{OUT}}/beispiel-loesung.pdf
+
+# Nur Studentenversion (DE) - benoetigt die eigene Klausur unter src/
+exam:
+    {{TYPST}} compile --features html --root . --font-path ./fonts {{SRC}}/student.typ {{OUT}}/exam.pdf
+
+# Nur Musterloesung (DE) - benoetigt die eigene Klausur unter src/
 solution:
-    {{TYPST}} compile --features html --root {{SRC}} {{SRC}}/solution.typ {{OUT}}/solution.pdf
+    {{TYPST}} compile --features html --root . --font-path ./fonts {{SRC}}/solution.typ {{OUT}}/solution.pdf
 
 # out/ leeren
 clean:
