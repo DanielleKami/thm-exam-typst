@@ -1,0 +1,139 @@
+# Übersetzungen für das Klausur-Template (R070.4)
+# Werte werden als Typst-Markup ausgewertet: *fett*, Platzhalter #p / #n
+# "PAGE_COUNT" in instructions wird durch die dynamische Seitenanzahl ersetzt.
+
+[de]
+title_word     = "Klausur"
+last_name      = "Nachname:"
+first_name     = "Vorname:"
+student_id     = "Matrikelnr.:"
+header_name    = "Nachname:"
+header_id      = "Matrikelnr.:"
+footer         = "Seite #p von #n"
+page_count     = "Die Klausur besitzt #n Seiten. Prüfen Sie bitte am Anfang, dass ihr Exemplar vollständig ist."
+good_luck      = "Viel Erfolg! Good luck, have fun."
+evaluation     = "Auswertung"
+grade_question = "Aufgabe:"
+grade_points   = "Punkte:"
+grade_sum      = "Summe:"
+grade_result   = "Ergebnis:"
+point_sg       = "Punkt"
+point_pl       = "Punkte"
+solution_title = "Lösung:"
+solution_page_title = "Musterlösung"
+solution_notes_heading = "Wichtige Hinweise:"
+watermark      = "MUSTERLÖSUNG"
+tf_true        = "Richtig"
+tf_false       = "Falsch"
+schema_col     = "Spalte"
+schema_type    = "Datentyp"
+schema_desc    = "Beschreibung"
+solution_instructions = [
+  "Sie müssen Ihren *Studierendenausweis als Pfand* abgeben, um Ihre Klausur einzusehen. Bitte geben Sie Ihre Klausur nach der Einsicht wieder zurück und holen Sie Ihren Studierendenausweis ab.",
+  "Es sind *keine Fotos* von der korrigierten Klausur und der Musterlösung gestattet!",
+  "Während der Klausureinsicht dürfen *keine Stifte* verwendet werden. Lassen Sie bitte alle Schreibmaterialien in Ihrer Tasche. Ein Verstoß kann als Täuschungsversuch gewertet werden.",
+  "Sie dürfen die Punktzahl mit einem Taschenrechner oder Smartphone nachrechnen.",
+  "Diese Musterlösung enthält eine mögliche Lösung der Klausuraufgaben sowie einen Überblick über das Bewertungsschema. Weitere Lösungen können zulässig sein; in seltenen Fällen erfolgte eine individuelle Punktevergabe. Bei *Fragen* zur Klausurbewertung können Sie sich *gerne melden*.",
+  "Bitte versuchen Sie, die *30 Minuten* der Einsicht nicht zu überschreiten.",
+]
+instructions = [
+  "Es sind *keine Hilfsmittel* erlaubt. Schalten Sie alle elektronischen Geräte aus und verstauen Sie diese.",
+  "Die Klausur dauert *90 Minuten*. Sobald das Ende der Klausur angekündigt wird, legen Sie bitte ihren Stift beiseite und schließen Sie die Klausur.",
+  "Legen Sie bitte ihren *Studierendenausweis* zur Identitätskontrolle bereit.",
+  "PAGE_COUNT",
+  "Verwenden Sie bitte nur Kugelschreiber oder Füller. Keine Bleistifte, rote oder grüne Stifte.",
+  "Schreiben Sie ihren Nachnamen und Matrikelnummer auf jedes Blatt.",
+  "Falls Sie mehr Platz für Ihre Antwort benötigen, nutzen Sie die angehängten leeren Seiten. Vermerken Sie dazu die Aufgabennummer. Sollten Sie weitere Seiten benötigen, melden Sie sich während der Klausur. Lösungen auf anderem Papier werden nicht akzeptiert.",
+]
+
+[en]
+title_word     = "Exam"
+last_name      = "Last name:"
+first_name     = "First name:"
+student_id     = "Student ID:"
+header_name    = "Name:"
+header_id      = "Student ID.:"
+footer         = "Page #p of #n"
+page_count     = "The exam has #n pages. Please check at the beginning that your copy is complete."
+good_luck      = "Viel Erfolg! Good luck, have fun."
+evaluation     = "Grading"
+grade_question = "Question:"
+grade_points   = "Points:"
+grade_sum      = "Total:"
+grade_result   = "Result:"
+point_sg       = "point"
+point_pl       = "points"
+solution_title = "Solution:"
+solution_page_title = "Model Solution"
+solution_notes_heading = "Important notes:"
+watermark      = "MODEL SOLUTION"
+tf_true        = "True"
+tf_false       = "False"
+schema_col     = "Column"
+schema_type    = "Data type"
+schema_desc    = "Description"
+solution_instructions = [
+  "You must hand in your *student ID card as a deposit* to view your exam. Please return your exam after the review and collect your student ID card.",
+  "Taking *photos* of the corrected exam and the model solution is *not permitted*!",
+  "During the exam review, *no pens* may be used. Please keep all writing materials in your bag. A violation may be treated as attempted cheating.",
+  "You may recalculate your score with a calculator or smartphone.",
+  "This model solution contains one possible solution to the exam questions and an overview of the grading scheme. Other solutions may be acceptable; in rare cases, points were awarded individually. If you have *questions* about the grading, please *feel free to contact us*.",
+  "Please try not to exceed the *30 minutes* allotted for the review.",
+]
+instructions = [
+  "No aids are permitted. Switch off all electronic devices and put them away.",
+  "The examination lasts *90 minutes*. As soon as the end of the examination is announced, please put your pen aside and close the exam.",
+  "Please have your *student ID card* ready for identification purposes.",
+  "PAGE_COUNT",
+  "Please use only ballpoint pens or fountain pens. No pencils, red or green pens.",
+  "Write your surname and matriculation number on each sheet.",
+  "If you need more space for your answer, use the attached blank pages. Please note the question number. If you need additional pages, please notify the invigilator during the examination. Solutions written on other paper will not be accepted.",
+]
+
+# Von Hand geschrieben (nicht maschinell), da feste Template-Texte kurz genug
+# sind, um direkt korrekt formuliert zu werden — anders als die freien
+# Aufgabeninhalte, die ueber tools/translate.py (Argos, DE-Quelle als
+# Wahrheit) uebersetzt werden.
+[fr]
+title_word     = "Examen"
+last_name      = "Nom :"
+first_name     = "Prénom :"
+student_id     = "N° étudiant :"
+header_name    = "Nom :"
+header_id      = "N° étudiant :"
+footer         = "Page #p sur #n"
+page_count     = "L'examen comporte #n pages. Veuillez vérifier au début que votre exemplaire est complet."
+good_luck      = "Viel Erfolg! Bonne chance !"
+evaluation     = "Évaluation"
+grade_question = "Question :"
+grade_points   = "Points :"
+grade_sum      = "Total :"
+grade_result   = "Résultat :"
+point_sg       = "point"
+point_pl       = "points"
+solution_title = "Solution :"
+solution_page_title = "Corrigé type"
+solution_notes_heading = "Remarques importantes :"
+watermark      = "CORRIGÉ TYPE"
+tf_true        = "Vrai"
+tf_false       = "Faux"
+schema_col     = "Colonne"
+schema_type    = "Type de donnée"
+schema_desc    = "Description"
+solution_instructions = [
+  "Vous devez déposer votre *carte d'étudiant en gage* pour consulter votre examen. Veuillez rendre votre examen après la consultation et récupérer votre carte d'étudiant.",
+  "Il est *interdit de photographier* l'examen corrigé et le corrigé type !",
+  "Pendant la consultation de l'examen, *aucun stylo* ne peut être utilisé. Veuillez garder tout matériel d'écriture dans votre sac. Une infraction peut être considérée comme une tentative de fraude.",
+  "Vous pouvez vérifier le total des points avec une calculatrice ou un smartphone.",
+  "Ce corrigé type contient une solution possible aux questions de l'examen ainsi qu'un aperçu du barème de notation. D'autres solutions peuvent être acceptées ; dans de rares cas, les points ont été attribués individuellement. Pour toute *question* concernant la notation, n'hésitez pas à *nous contacter*.",
+  "Veuillez essayer de ne pas dépasser les *30 minutes* prévues pour la consultation.",
+]
+instructions = [
+  "Aucun moyen auxiliaire n'est autorisé. Éteignez tous les appareils électroniques et rangez-les.",
+  "L'examen dure *90 minutes*. Dès que la fin de l'examen est annoncée, veuillez poser votre stylo et fermer votre copie.",
+  "Veuillez tenir votre *carte d'étudiant* prête pour le contrôle d'identité.",
+  "PAGE_COUNT",
+  "Veuillez utiliser uniquement un stylo à bille ou une plume. Pas de crayons, ni de stylos rouges ou verts.",
+  "Écrivez votre nom de famille et votre numéro d'étudiant sur chaque feuille.",
+  "Si vous avez besoin de plus de place pour votre réponse, utilisez les pages vierges jointes. Indiquez le numéro de la question. Si vous avez besoin de pages supplémentaires, signalez-le pendant l'examen. Les solutions rédigées sur un autre papier ne seront pas acceptées.",
+]

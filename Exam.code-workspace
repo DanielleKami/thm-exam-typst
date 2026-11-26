@@ -1,0 +1,18 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"files.associations": {
+			"*.typ": "typst"
+		}
+	},
+	"extensions": {
+		"recommendations": [
+			"myriad-dreamin.tinymist",
+			"editorconfig.editorconfig"
+		]
+	}
+}

@@ -1,0 +1,66 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Was NICHT auf GitHub landet
+#
+# Zwei Gründe: Größe (tools/ ist mehrere hundert MB) und Urheberrecht
+# (echte Klausuraufgaben, Musterlösungen und Vorlesungsgrafiken).
+# Alles hier Aufgeführte bleibt lokal nutzbar – es wird nur nicht versioniert.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Eigene Klausurinhalte (bleiben privat) ───────────────────────────────────
+# Die Beispielklausur in beispiel/ ist der öffentliche Ersatz.
+src/aufgaben/
+src/content.typ
+src/content.*.typ
+src/student.typ
+src/student-*.typ
+src/solution.typ
+src/solution-*.typ
+src/main.typ
+src/main*.typ
+
+# Bilder: nur die selbst gezeichneten Demo-Grafiken werden veröffentlicht.
+# Vorlesungsfolien, Screenshots und sonstige fremde Bilder bleiben draußen.
+src/images/*
+!src/images/demo-*.svg
+!src/images/README.md
+
+# ── Werkzeuge, die per Skript geholt werden ──────────────────────────────────
+# install-typst.cmd / install-translate.cmd / scripts/get-fonts.*
+tools/*
+!tools/README.md
+!tools/requirements.txt
+
+# Schriften: per scripts/get-fonts.ps1 bzw. get-fonts.sh (gepinnte Version).
+fonts/*.otf
+fonts/*.ttf
+
+# ── Build-Ausgaben ───────────────────────────────────────────────────────────
+out/
+dist/
+tmp/
+src/*.pdf
+src/*.html
+
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+.venv/
+
+# ── Interne Projektdateien (enthalten lokale Pfade oder Planungsnotizen) ─────
+HOSTING.md
+BENCHMARK-TYPST-VS-LATEX.md
+cleanup.ps1
+scripts/create-abschlussarbeit-figure.py
+src/*.code-workspace
+
+# ── Reste und Editor-Dateien ─────────────────────────────────────────────────
+*.log
+*.tmp
+~$*
+src/_*.typ
+src/test-*.typ
+justfile.neu
+completions/
+EN
+FR
+Zielsprache

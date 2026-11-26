@@ -1,0 +1,22 @@
+# THM GitLab CI — PDFs bauen (analog zu .github/workflows/build.yml)
+stages:
+  - build
+
+variables:
+  TYPST_VERSION: "0.14.2"
+
+build-pdfs:
+  stage: build
+  image: debian:bookworm-slim
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq curl ca-certificates xz-utils
+    - curl -fsSL "https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-x86_64-unknown-linux-musl.tar.xz" -o /tmp/typst.tar.xz
+    - tar -xJf /tmp/typst.tar.xz -C /tmp
+    - mv /tmp/typst-x86_64-unknown-linux-musl/typst /usr/local/bin/typst
+    - typst --version
+  script:
+    - bash scripts/ci-build.sh
+  artifacts:
+    paths:
+      - out/*.pdf
+    expire_in: 30 days

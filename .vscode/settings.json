@@ -1,0 +1,6 @@
+{
+  "tinymist.rootPath": ".",
+  "tinymist.typstExtraArgs": [
+    "--features=html"
+  ]
+}

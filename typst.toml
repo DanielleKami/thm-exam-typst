@@ -1,0 +1,5 @@
+# Typst-Projekt (Tinymist erkennt entrypoint + root)
+[project]
+name = "thm-exam-typst"
+version = "0.1.0"
+entrypoint = "src/student.typ"

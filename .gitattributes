@@ -1,0 +1,19 @@
+# Zeilenenden im Repository immer LF, im Arbeitsverzeichnis wie vom System gewohnt.
+* text=auto eol=lf
+
+# Shell-Skripte brauchen LF, sonst scheitert der Shebang unter Linux/CI.
+*.sh    text eol=lf
+
+# Windows-Skripte behalten CRLF.
+*.ps1   text eol=crlf
+*.cmd   text eol=crlf
+*.bat   text eol=crlf
+
+# Binaerdateien nicht anfassen.
+*.otf   binary
+*.ttf   binary
+*.png   binary
+*.jpg   binary
+*.pdf   binary
+*.zip   binary
+*.exe   binary
