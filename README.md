@@ -5,7 +5,7 @@ Nachbau des LaTeX-`exam`-Templates, das an der THM für Klausuren im Einsatz ist
 
 Typst hat bisher kein Gegenstück zur LaTeX-Klasse `exam`. Dieses Template
 schließt die Lücke: automatische Punkteauswertung, Multiple-Choice,
-Lückentexte, Musterlösung per Schalter, HTML- und Markdown-Export — und eine
+Lückentexte, Musterlösung per Schalter, HTML- und Markdown-Export  und eine
 **Übersetzung der Klausur nach Englisch und Französisch, die vollständig
 offline auf dem eigenen Rechner läuft**.
 
