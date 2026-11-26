@@ -1,6 +1,6 @@
 # thm-exam-typst
 
-Ein Klausur-Template für [Typst](https://typst.app) — als möglichst genauer
+Ein Klausur-Template für [Typst](https://typst.app) als möglichst genauer
 Nachbau des LaTeX-`exam`-Templates, das an der THM für Klausuren im Einsatz ist.
 
 Typst hat bisher kein Gegenstück zur LaTeX-Klasse `exam`. Dieses Template
@@ -201,14 +201,7 @@ lokales Modell, bricht der Lauf ab, statt heimlich ins Netz zu gehen. Der
 Abnahmetest dafür ist denkbar einfach: Netzwerk trennen,
 `.\translate.ps1 -Languages en,fr -Force` ausführen, Ergebnis prüfen.
 
-### Grenzen
 
-Maschinelle Übersetzung ersetzt kein Korrektorat. Fachbegriffe, Negationen,
-Punktwerte und Musterlösungen gehören vor der Freigabe zweisprachig
-gegengelesen. Genau deshalb werden die erzeugten `*.en.typ` und `*.fr.typ`
-bewusst versioniert: So ist bei jeder Neuübersetzung im Diff sichtbar, was
-sich geändert hat. Details in
-[`OFFLINE-UEBERSETZUNG.md`](OFFLINE-UEBERSETZUNG.md).
 
 ## Warum Typst
 
@@ -243,7 +236,7 @@ Fehlerberichte und Vorschläge gern als Issue. Vor einem Pull Request bitte
 bash scripts/ci-build.sh
 ```
 
-laufen lassen — wenn der Selbsttest durchläuft, kompiliert jedes Modul.
+laufen lassen , wenn der Selbsttest durchläuft, kompiliert jedes Modul.
 
 ## Lizenz und Herkunft
 
