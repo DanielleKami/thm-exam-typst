@@ -5,11 +5,30 @@ Nachbau des LaTeX-`exam`-Templates, das an der THM für Klausuren im Einsatz ist
 
 Typst hat bisher kein Gegenstück zur LaTeX-Klasse `exam`. Dieses Template
 schließt die Lücke: automatische Punkteauswertung, Multiple-Choice,
-Lückentexte, Musterlösung per Schalter, mehrsprachige Deckblätter sowie
-HTML- und Markdown-Export.
+Lückentexte, Musterlösung per Schalter, HTML- und Markdown-Export — und eine
+**Übersetzung der Klausur nach Englisch und Französisch, die vollständig
+offline auf dem eigenen Rechner läuft**.
 
 Entstanden in der Praxisphase im Studiengang Informatik an der
 [Technischen Hochschule Mittelhessen](https://www.thm.de).
+
+---
+
+## Vorschau
+
+![Deckblatt der Beispielklausur mit automatisch gefüllter Punktetabelle](docs/preview/deckblatt.png)
+
+Punktetabelle, Gesamtsumme und die Seitenzahl im Hinweistext („Die Klausur
+besitzt 8 Seiten") entstehen aus den Aufgaben selbst. Keine dieser Zahlen wird
+von Hand gepflegt — wer eine Teilfrage einfügt oder streicht, muss nichts
+nachrechnen.
+
+![Dieselbe Seite als Klausur und als Musterlösung nebeneinander](docs/preview/klausur-vs-loesung.png)
+
+Links `solution: false`, rechts `solution: true` — **dieselbe Quelldatei**.
+Im Lösungsmodus sind die richtigen Antworten angekreuzt und grün, Lückentexte
+gefüllt und die Seiten mit „MUSTERLÖSUNG" gekennzeichnet. Es gibt keine zweite
+Datei, die beim Korrigieren aus dem Takt geraten könnte.
 
 ---
 
@@ -116,13 +135,80 @@ Deckblatt füllt sich selbst.
 | **Code** | Syntax-Highlighting, Lücken im Code, Escape-Sequenzen, Schema-Referenztabellen |
 | **Grafiken** | PNG/JPG/PDF/SVG, Bildunterschriften, mehrere Bilder nebeneinander, UI-Bausteine für Mockups direkt in Typst |
 | **Lösungsmodus** | ein globaler Schalter, pro Aufgabe übersteuerbar, Lösungen farbig, immer dieselbe Quelldatei |
-| **Sprachen** | Deckblatt, Kopf-/Fußzeile, Hinweise und Punktetabelle in DE / EN / FR über `lang:` |
+| **Sprachen** | Deckblatt, Kopf-/Fußzeile, Hinweise und Punktetabelle in DE / EN / FR über `lang:`; Aufgabentexte per Offline-Übersetzung ([eigener Abschnitt](#offline-übersetzung-ohne-cloud)) |
 | **Export** | PDF, HTML mit semantischen Klassen, Markdown |
 | **Mathematik** | vollständig über Typsts eigene Formelsyntax |
 
 Den vollständigen Nachweis liefert [`src/selftest.typ`](src/selftest.typ) —
 jede Funktion wird dort einmal aufgerufen. Der Selbsttest läuft bei jedem
 CI-Build mit, damit kein Modul unbemerkt kaputtgeht.
+
+## Offline-Übersetzung ohne Cloud
+
+Klausuren an der THM werden häufig zweisprachig ausgegeben. Von Hand ist das
+mühsam und fehleranfällig, und ein Cloud-Übersetzer kommt für eine noch nicht
+geschriebene Klausur nicht in Frage: Aufgaben und Musterlösung dürfen den
+Rechner nicht verlassen. Das Template löst das auf zwei Ebenen.
+
+### Ebene 1 — Template-Texte
+
+Deckblatt, Kopf- und Fußzeile, Prüfungshinweise und Punktetabelle stehen in
+`src/i18n.toml`. Ein Schalter genügt:
+
+```typst
+#show: exam-document.with(solution: false, lang: "fr")
+```
+
+![Dasselbe Deckblatt in Deutsch, Englisch und Französisch](docs/preview/sprachen.png)
+
+Alles außer dem Aufgabentext ist übersetzt — bis hin zum französischen
+Leerzeichen vor dem Doppelpunkt („Nom :", „Total :"). Die Seitenzahl im
+Hinweistext und die Punktetabelle werden pro Sprache neu berechnet.
+
+### Ebene 2 — Aufgabentexte, lokal übersetzt
+
+Die Aufgaben selbst übersetzt ein lokales Modell: **OPUS-MT DE→EN und DE→FR**,
+ausgeführt mit **CTranslate2 in INT8**. Beide sind auf Satzübersetzung
+spezialisiert, laufen auf einer normalen CPU und brauchen keine Grafikkarte.
+
+```powershell
+.\install-opus.cmd                  # einmalig, nur dieser Schritt braucht Internet
+.\translate.ps1 -Languages en,fr    # erzeugt src/aufgaben/*.en.typ und *.fr.typ
+.\build.ps1 -Languages en,fr        # PDFs in allen drei Sprachen
+```
+
+Das Entscheidende ist, **was nicht übersetzt wird**. Typst-Makros, Formeln,
+Code-Blöcke, Maßangaben und Klammerstrukturen werden vor dem Modellaufruf
+lokal geschützt und danach exakt wiederhergestellt; nur die
+zusammenhängenden natürlichsprachlichen Phrasen dazwischen gehen durch das
+Modell. Mehrzeilige Prosa wird vorher zu vollständigen Sätzen verbunden, damit
+nicht Zeile für Zeile aus dem Zusammenhang gerissen übersetzt wird. Aus
+
+```typst
+#part(points: 3)[
+  Ein #fillin([Prototyp], width: 4cm) ist ein vorläufiges Modell.
+]
+```
+
+wird so eine englische Fassung, die `#part(points: 3)`, `#fillin(...)` und
+`width: 4cm` unangetastet lässt.
+
+### Dass es wirklich offline ist, lässt sich nachstellen
+
+Nach dem einmaligen Setup liegt alles unter `tools/models`. `translate.ps1`
+lädt zur Laufzeit nichts nach und kennt keinen Cloud-Fallback — fehlt ein
+lokales Modell, bricht der Lauf ab, statt heimlich ins Netz zu gehen. Der
+Abnahmetest dafür ist denkbar einfach: Netzwerk trennen,
+`.\translate.ps1 -Languages en,fr -Force` ausführen, Ergebnis prüfen.
+
+### Grenzen
+
+Maschinelle Übersetzung ersetzt kein Korrektorat. Fachbegriffe, Negationen,
+Punktwerte und Musterlösungen gehören vor der Freigabe zweisprachig
+gegengelesen. Genau deshalb werden die erzeugten `*.en.typ` und `*.fr.typ`
+bewusst versioniert: So ist bei jeder Neuübersetzung im Diff sichtbar, was
+sich geändert hat. Details in
+[`OFFLINE-UEBERSETZUNG.md`](OFFLINE-UEBERSETZUNG.md).
 
 ## Warum Typst
 

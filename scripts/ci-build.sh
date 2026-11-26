@@ -41,6 +41,7 @@ compile src/selftest.typ selftest.pdf
 compile beispiel/klausur.typ    beispiel.pdf
 compile beispiel/loesung.typ    beispiel-loesung.pdf
 compile beispiel/klausur-en.typ beispiel-en.pdf
+compile beispiel/klausur-fr.typ beispiel-fr.pdf
 
 # Eigene Klausur, falls lokal vorhanden
 for pair in "src/student.typ:exam.pdf" \
