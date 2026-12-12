@@ -202,8 +202,6 @@ Damit ist das Template **versioniert**, **teilbar** und **reproduzierbar** — o
 **`install-opus.cmd` schlägt in Git Bash fehl?**
 → In **PowerShell** oder in `cmd.exe` ausführen. Ollama ist dafür nicht erforderlich.
 
-**Muss ich die übersetzten Dateien committen?**
-→ Ja, empfohlen. Dann können die PDFs ohne lokales Modell gebaut werden (lokal und in CI).
 
 ---
 
